@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<!-- ============================================================
+     RET HER: Spørgsmål og svar til bingoen.
+     Hver linje er { q: "spørgsmål", a: "svar" }.
+     Der skal være mindst 16 spørgsmål (én plade har 16 felter).
+     OBS: Hvis du ændrer listen, skal pladerne udskrives igen,
+     ellers passer "Tjek plade" ikke med de gamle plader.
+     ============================================================ -->
+<script>
+var BINGO_TITEL = "Historiebingo: Industri og jul";
+var SPOERGSMAAL = [
+  // --- Industrialiseringen ---
+  { q: "Hvilken sygdom ramte København i 1853, fordi vandet var beskidt?", a: "Kolera" },
+  { q: "Hvem grundlagde bryggeriet Carlsberg og opkaldte det efter sin søn Carl?", a: "J.C. Jacobsen" },
+  { q: "Hvem opdagede, at elektricitet og magnetisme hænger sammen? Han har fået en park opkaldt efter sig.", a: "H.C. Ørsted" },
+  { q: "Danmarks første jernbane gik fra København til en by med en domkirke. Hvilken?", a: "Roskilde" },
+  { q: "Hvilken maskine, der kører på damp, drev de første fabrikker og tog?", a: "Dampmaskinen" },
+  { q: "Hvilket sort brændsel blev puttet i dampmaskinerne?", a: "Kul" },
+  { q: "I hvilket land begyndte industrialiseringen? Det er også et fodboldland.", a: "England" },
+  { q: "Hvad kalder man det, når arbejderne holder op med at arbejde i protest?", a: "Strejke" },
+  { q: "Hvad kalder man en forening, hvor arbejdere i samme fag står sammen?", a: "Fagforening" },
+  { q: "Hvilket parti blev startet af arbejderne i 1871? Det findes stadig i dag.", a: "Socialdemokratiet" },
+  { q: "Hvad kaldte man et toilet ude i gården? Det rimer på \u201dhas\u201d.", a: "Das" },
+  { q: "Det fattige kvarter omkring Larsbjørnsstræde havde et ret uhøfligt kaldenavn. Hvad?", a: "Pisserenden" },
+  { q: "Hvad kalder man Vesterbro, Nørrebro og Østerbro, som ligger lige uden for søerne?", a: "Brokvartererne" },
+  { q: "Hvad kaldte man den nye øl, som J.C. Jacobsen eksperimenterede med? Det er også et ord for en flaske øl.", a: "Bajer" },
+  { q: "Hvilket år blev det tilladt at bygge uden for voldene? Det er året før koleraen.", a: "1852" },
+  { q: "Hvilket år stod Københavns Rådhus færdigt? Det er lige efter år 1900.", a: "1905" },
+  { q: "Hvor mange timers arbejdsdag kæmpede arbejderne for og fik i 1919?", a: "8 timer" },
+  { q: "Hvad hedder museet i Rømersgade, hvor arbejderne byggede deres forsamlingshus i 1879?", a: "Arbejdermuseet" },
+  { q: "Hvilket bryggeri i Valby er Danmarks mest kendte og blev grundlagt i 1847?", a: "Carlsberg" },
+  // --- Jul i Danmark ---
+  { q: "Hvilken juletradition kom fra Tyskland og blev første gang tændt i Danmark på Holsteinborg i 1808?", a: "Juletræet" },
+  { q: "Hvilken kendt eventyrforfatter har lavet det ældste flettede julehjerte, man kender?", a: "H.C. Andersen" },
+  { q: "Hvilken juledessert gemmer en hel mandel, som giver en mandelgave?", a: "Risalamande" },
+  { q: "Hvem bor på loftet, har rød hue og bliver sur, hvis han ikke får risengrød?", a: "Nissen" },
+  { q: "Hvilken varm, krydret juledrik drikker man med rosiner og mandler i?", a: "Gløgg" },
+  { q: "Hvad kalder man den 24. december, når de fleste danskere holder jul?", a: "Juleaften" },
+  { q: "Hvilken fugl spiser mange danskere juleaften sammen med flæskestegen?", a: "And" },
+  { q: "Hvor bor julemanden ifølge danske børn?", a: "Grønland" },
+  { q: "Hvad hedder de små, runde og krydrede julekager, som ligner nødder?", a: "Pebernødder" },
+  { q: "Hvor mange lys er der i en adventskrans?", a: "4" },
+  { q: "Hvilket mærke sætter man på julebreve for at støtte børn? Det blev opfundet af en dansk postmand i 1904.", a: "Julemærket" }
+];
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historiebingo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday classroom game, readable from the back row
+   IDEA an old lottery drum and printed bingo tickets in the fotosafari's brick red
+   PICTURE the drawn question as a large card, answer hidden until revealed
+   COLOUR white, soot ink, brick red, gas-lamp yellow for drawn fields
+   TYPE Big Shoulders Display + Atkinson Hyperlegible
+   LAYOUT tabs on a red band; draw view = big card then history; print view = two plates per A4 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141110);--ink:light-dark(#1b1614,#f3eeeb);--soft:light-dark(#5b514d,#bdb2ad);--brick:light-dark(#a3301c,#8a2716);--lamp:#f5c518;--panel:light-dark(#f6f1ee,#1f1a18);--line:light-dark(#e2d8d3,#3a3230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--brick);color:#fff;padding:18px max(16px,5vw) 0}
+.wrap{max-width:900px;margin:0 auto}
+h1,h2,.big{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,7vw,46px)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tabs a{color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:12px 12px 0 0;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{padding:24px max(16px,5vw) 48px}
+.card{background:var(--panel);border-radius:18px;padding:clamp(20px,4vw,40px);border-top:10px solid var(--brick)}
+.count{color:var(--soft);font-size:16px;margin:0 0 10px}
+.q{font-size:clamp(26px,4.4vw,44px);line-height:1.2;font-weight:700;margin:0 0 18px;text-wrap:balance}
+.ans{display:inline-block;background:var(--lamp);color:#1b1614;font:800 clamp(28px,5vw,48px)/1.1 "Big Shoulders Display",Impact,sans-serif;padding:6px 18px;border-radius:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{min-height:52px;padding:0 22px;border-radius:12px;border:2px solid var(--brick);background:var(--bg);color:var(--ink);font-family:inherit;font-size:17px;font-weight:700;cursor:pointer}
+.btn.main{background:var(--brick);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.tabs a:focus-visible,input:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+h2{font-size:30px;margin:30px 0 10px}
+ol.hist{padding-left:28px;margin:0}
+ol.hist li{padding:6px 0;border-bottom:1px solid var(--line)}
+ol.hist b{white-space:nowrap}
+.muted{color:var(--soft);font-size:15px}
+label.inline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700}
+input[type=number]{width:7em;font:inherit;font-size:18px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:3px solid var(--ink);max-width:560px}
+.grid div{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;border:1px solid var(--ink);font-weight:700;font-size:clamp(13px,2.4vw,17px);line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
+.grid div.hit{background:var(--lamp);color:#1b1614}
+.verdict{font:800 30px "Big Shoulders Display",Impact,sans-serif;margin:14px 0 4px}
+.verdict.yes{color:var(--ok,#2f7a3d)}
+.plates{display:grid;gap:24px}
+.plate{border:2px solid #1b1614;border-radius:14px;padding:12px 14px;background:#fff;color:#1b1614;break-inside:avoid;page-break-inside:avoid}
+.plate header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.plate .t{font:800 26px "Big Shoulders Display",Impact,sans-serif}
+.plate .n{font:800 30px "Big Shoulders Display",Impact,sans-serif;color:#a3301c;white-space:nowrap}
+.plate .grid{max-width:none;border-color:#1b1614}
+.plate .grid div{border-color:#1b1614;font-size:18px;aspect-ratio:auto;height:24mm}
+.plate footer{font-size:12px;margin-top:8px;color:#5b514d}
+.rules{margin:0 0 12px;padding-left:20px}
+@media print{
+  @page{size:A4;margin:12mm}
+  .top,.noprint{display:none!important}
+  body{background:#fff;color:#000}
+  main{padding:0}
+  .plates{gap:10mm}
+  .plate:nth-child(2n){break-after:page;page-break-after:always}
+}
+</style>
+</head>
+<body>
+<header class="top noprint">
+  <div class="wrap">
+    <h1 id="title">Historiebingo</h1>
+    <nav class="tabs" id="tabs">
+      <a href="#traek" data-v="traek">Træk spørgsmål</a>
+      <a href="#tjek" data-v="tjek">Tjek plade</a>
+      <a href="#plader" data-v="plader">Udskriv plader</a>
+    </nav>
+  </div>
+</header>
+<main><div class="wrap" id="view"></div></main>
+<script>
+{
+const Q=(Array.isArray(window.SPOERGSMAAL)?SPOERGSMAAL:[]).filter(x=>x&&x.q&&x.a);
+const TITLE=window.BINGO_TITEL||"Historiebingo";
+const SIZE=16;
+document.getElementById("title").textContent=TITLE;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const KEY="historiebingo-"+Q.length+"-"+Q.map(x=>x.a).join("|").length;
+let S={drawn:[],show:false,plates:30,check:1};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+function plate(n){const r=rng(n*7919+104729);const idx=Q.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}return idx.slice(0,SIZE)}
+function lines(cells,hit){const L=[];for(let i=0;i<4;i++){L.push([0,1,2,3].map(k=>i*4+k));L.push([0,1,2,3].map(k=>k*4+i))}L.push([0,5,10,15],[3,6,9,12]);return L.filter(l=>l.every(k=>hit.has(cells[k]))).length}
+const view=document.getElementById("view");
+
+function vDraw(){
+  if(Q.length<SIZE)return `<p>Der skal være mindst ${SIZE} spørgsmål i listen øverst i filen. Lige nu er der ${Q.length}.</p>`;
+  const last=S.drawn.length?Q[S.drawn[S.drawn.length-1]]:null,left=Q.length-S.drawn.length;
+  return `<div class="card">
+    <p class="count">${last?`Spørgsmål ${S.drawn.length} af ${Q.length}`:`${Q.length} spørgsmål klar`}</p>
+    <p class="q">${last?esc(last.q):"Tryk på ”Træk spørgsmål” for at starte."}</p>
+    ${last&&S.show?`<span class="ans">${esc(last.a)}</span>`:""}
+    <div class="row">
+      <button class="btn main" id="draw"${left?"":" disabled"}>${left?"Træk spørgsmål":"Alle spørgsmål er trukket"}</button>
+      ${last?`<button class="btn" id="show">${S.show?"Skjul svar":"Vis svar"}</button>`:""}
+    </div>
+  </div>
+  ${S.drawn.length?`<h2>Trukket indtil nu</h2><ol class="hist">${S.drawn.map(i=>`<li>${esc(Q[i].q)} <b>${esc(Q[i].a)}</b></li>`).join("")}</ol>
+  <div class="row"><button class="btn" id="reset">Nyt spil</button></div>`:""}
+  <p class="muted" style="margin-top:20px">Trukne spørgsmål huskes i denne browser, også hvis siden lukkes.</p>`;
+}
+
+function vCheck(){
+  const n=Math.max(1,Math.min(999,S.check|0)),cells=plate(n),hit=new Set(S.drawn),k=lines(cells,hit),full=cells.every(c=>hit.has(c));
+  return `<h2 style="margin-top:0">Tjek en plade</h2>
+  <p>Skriv nummeret fra pladens hjørne. Gule felter er trukket.</p>
+  <label class="inline" for="pn">Plade nr. <input type="number" id="pn" min="1" max="999" value="${n}"></label>
+  <p class="verdict ${k?"yes":""}">${full?"Fuld plade!":k?`Bingo! ${k} ${k===1?"række":"rækker"}`:"Ingen bingo endnu"}</p>
+  <p class="muted">${cells.filter(c=>hit.has(c)).length} af ${SIZE} felter er trukket. En række kan være vandret, lodret eller diagonal.</p>
+  <div class="grid">${cells.map(c=>`<div class="${hit.has(c)?"hit":""}">${esc(Q[c].a)}</div>`).join("")}</div>`;
+}
+
+function vPlates(){
+  const n=Math.max(1,Math.min(200,S.plates|0));
+  const ps=Array.from({length:n},(_,i)=>i+1).map(p=>`<section class="plate"><header><span class="t">${esc(TITLE)}</span><span class="n">Nr. ${p}</span></header>
+    <div class="grid">${plate(p).map(c=>`<div>${esc(Q[c].a)}</div>`).join("")}</div>
+    <footer>Sæt kryds, når du kender svaret på et spørgsmål. Råb bingo ved en hel række: vandret, lodret eller diagonal.</footer></section>`).join("");
+  return `<div class="noprint"><h2 style="margin-top:0">Udskriv plader</h2>
+  <ul class="rules"><li>Hver plade har et nummer og 16 forskellige svar. To plader på hver A4-side.</li><li>Brug "Tjek plade" med pladens nummer, når en elev råber bingo.</li></ul>
+  <label class="inline" for="np">Antal plader <input type="number" id="np" min="1" max="200" value="${n}"></label>
+  <div class="row"><button class="btn main" id="print">Udskriv</button></div>
+  <p class="muted">Virker knappen ikke, så brug browserens egen udskrivning (Ctrl+P eller Cmd+P).</p><h2>Forhåndsvisning</h2></div>
+  <div class="plates">${ps}</div>`;
+}
+
+function render(){
+  const v=["tjek","plader"].includes(location.hash.slice(1))?location.hash.slice(1):"traek";
+  for(const a of document.querySelectorAll("#tabs a"))a.toggleAttribute("aria-current",a.dataset.v===v),a.dataset.v===v&&a.setAttribute("aria-current","page");
+  view.innerHTML=v==="tjek"?vCheck():v==="plader"?vPlates():vDraw();
+}
+
+document.addEventListener("click",e=>{
+  const id=e.target.id;
+  if(id==="draw"){const rest=Q.map((_,i)=>i).filter(i=>!S.drawn.includes(i));if(rest.length){S.drawn.push(rest[Math.floor(Math.random()*rest.length)]);S.show=false;save();render()}}
+  else if(id==="show"){S.show=!S.show;save();render()}
+  else if(id==="reset"){const b=e.target;if(b.dataset.sure){S.drawn=[];S.show=false;save();render()}else{b.dataset.sure="1";b.textContent="Tryk igen for at starte forfra"}}
+  else if(id==="print"){try{window.print()}catch(err){}}
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="pn"){S.check=+e.target.value||1;save();render();const el=document.getElementById("pn");if(el)el.focus()}
+  if(e.target.id==="np"){S.plates=+e.target.value||30;save();render()}
+});
+window.addEventListener("hashchange",render);
+render();
+}
+</script>
+</body>
+</html>
